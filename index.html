@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Un QRCode tutto per te 💛</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #fff8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      flex-direction: column;
+    }
+    img {
+      max-width: 90%;
+      max-height: 70vh;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #ff6b81;
+    }
+  </style>
+</head>
+<body>
+
+<h1>La GIF di oggi 💫</h1>
+<img id="gif" src="" alt="GIF del giorno">
+
+<script>
+  const gifs = [
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDRwNzloZm9vbWZlcGh1eXVqOGE4cTBrOTBzMGNuamdpZnJjdWlkeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pY8jLmZw0ElqvVeRH4/giphy.gif",
+    "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWZidG8zOHVycWRqcHdraW5iNG0xYXBkOGlicWNjd3RvZnJjdXludiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/JpG2A9P3dPHXaTYrwu/giphy.gif",
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnpnN3R3YXc5dzVlOXJqaDNxNTY4dDI1bDFzd3czb2hmMnU4ZDZoeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/as521kub4b68hW2JhK/giphy.gif",
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbHJnczhoNTd5cnVrM3Nzem85MHhycXFxeXhyeWozYjBseDg4aGozZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/aMJ0pH0asL7OPtyHol/giphy.gif",
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHpqaXRrZ3d0ZTd4cGUweTI2eGdyNjVmZGhiaml6N3F5a3hkd2ZzaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OuQmhmAAdJFLi/giphy.gif",
+    "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3MzeXI2cGJ3ZW40bDF5ZnVoNGx0ODJhOGZ3Z3Fxc2xqYnM2ODBwbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/2UIcmK4pn7rYNLRboG/giphy.gif",
+    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2dtYnoxenM1eXo5bjR2NHBoeHJvZmR5MnN5N242azF1M3VjbHk2NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kKeJ4JuNkaEZbkPOOL/giphy.gif",
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDN4b2I4eHZpczNuYm52ZnFhaWF2aDNzMzF4amQweXA5bWk5dnhhZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7QGbR1sAd2oXVIKhqs/giphy.gif",
+    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGkwdzVqYmczaXJtc3ppbnRveHB4cGZjOXNtM2tsNzR6YmhwOXgwdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/11tTNkNy1SdXGg/giphy.gif",
+    "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2Z1NDVzdDBhOHlpOTVvbzl0NTZzcTk0dHJya3R1c3Z3c2llM2xmeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7btYLAW7doynq3p6/giphy.gif",
+    "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHMxYnRiOG52eDdyb3lseDdkNmJ2OWtreDM4ZzB0dWlhNnh4bm1pdyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Uw3keSiZgkAuwok8Up/giphy.gif",
+    "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnBxbWxlcWo4OGlmb25mMHl4cWN0M2FwMzE0cGYyZHRsc21pbmN2MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XaAVv7prX3bVmfGjwM/giphy.gif",
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2Vrbzc2eWpzNnh6Z2NidDdwcDA1MXF4MGZjdHA1bWx4bWNwejFyZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/I3ovFxQK88TAM2lLN5/giphy.gif",
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3htOXVoNXZqZXRpcm80aTh5bWRlbWVhdzJsbnl0ZHY4bDVieG4wMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/amUVFzg1wNZKg/giphy.gif",
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHcxOTR1bHA2bGl5b25uNjIwbGZ3dHd2N2RoY3VrYnFvZnN0N3B1OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/toXKzaJP3WIgM/giphy.gif",
+    "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmVsZmJyOGU0ejN4MGRma3ExZzhyZzFzZmZwbWo4M3ZtdG9vbHIyMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rY2ftsYSwNe4o/giphy.gif",
+    "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3Z1NmlpMmkxa2U0dDdpY2ljOXBlN2RrbDVpMnRuN2ZldHpvcmw5MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9rJWu5pKI2Gn02ENjd/giphy.gif",
+    "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmdrYTcyOHgya2xtcnhmem5oa3ZseGRpYXp3dXJpc3FlNHMwa3MwbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/er7RmM5FjvHHajU8R2/giphy.gif",
+    "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDRyazB5NWFvdHlzaGJma2pyaHpmM2dvb3ZteW5rcHN4c3c5Y3diNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/60yTQLK9O7XlS/giphy.gif",
+    "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWFodHF3Y3FsbTVxemliNXExNWJobXhzNmRpY3d6bm1uZ3liNXdmZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/awjh48VUptCPbEvYob/giphy.gif",
+    "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWltaTJ2bGNrYXJiNGlhb3p6NjM4aXNreXphYjFocDhuOTU3ZWZkaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/nDWuy3DN6f8Zi/giphy.gif",
+    "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWEyZTYwYXlkOWg2c3llN3Q1aHZ5aTEzcDlzeDJ2OTJ1bHNrOTJ1ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cYZkY9HeKgofpQnOUl/giphy.gif",
+  ];
+
+  const oggi = new Date();
+  const giornoNumero = Math.floor(oggi.getTime() / (1000 * 60 * 60 * 24));
+
+  const indice = giornoNumero % gifs.length;
+
+  document.getElementById("gif").src = gifs[indice];
+</script>
+
+</body>
+</html>
